@@ -4,8 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
-<title>Bitcoin Index · Compact v4</title>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23f7931a'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Arial Black%2C Arial%2C sans-serif' font-size='19' font-weight='900' fill='white'%3E%E2%82%BF%3C%2Ftext%3E%3C%2Fsvg%3E">
+<title>Bitcoin Index · Essential</title>
+<link rel="icon" type="image/png" href="./icons/icon-192.png">
+<meta name="theme-color" content="#f7931a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="BTC Essential">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@300;400;500&family=DM+Sans:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -44,10 +51,15 @@ body::after{content:'';position:fixed;top:-20vh;left:50%;transform:translateX(-5
 .eh{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;letter-spacing:0.1em;color:var(--red);}
 .em{font-family:'DM Mono',monospace;font-size:0.58rem;color:var(--tx2);max-width:400px;text-align:center;line-height:1.9;white-space:pre-wrap;}
 .ebtn{font-family:'DM Mono',monospace;font-size:0.55rem;letter-spacing:0.12em;background:transparent;border:1px solid rgba(247,147,26,0.4);color:var(--btc);padding:0.45rem 1.1rem;border-radius:4px;cursor:pointer;text-transform:uppercase;}
-/* APP */
-#app{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:0 1.2rem 1rem;}
+/* APP — quadro: sempre preenche a tela, sem scroll */
+html,body{width:100%;height:100%;overflow:hidden;}
+#app{position:relative;z-index:1;width:100%;max-width:100%;margin:0 auto;padding:0 1rem;
+  height:calc(var(--vh,1vh)*100);
+  display:-webkit-flex;display:flex;
+  -webkit-flex-direction:column;flex-direction:column;
+  box-sizing:border-box;overflow:hidden;}
 /* HEADER */
-header{display:flex;align-items:center;justify-content:space-between;padding:1rem 0 0.9rem;border-bottom:1px solid var(--b1);gap:0.8rem;flex-wrap:wrap;}
+header{display:flex;align-items:center;justify-content:space-between;padding:0.6rem 0 0.5rem;border-bottom:1px solid var(--b1);gap:0.5rem;flex-wrap:wrap;flex-shrink:0;}
 .wordmark{font-family:'Bebas Neue',sans-serif;font-size:clamp(1rem,3vw,1.35rem);letter-spacing:0.18em;color:var(--tx);display:flex;align-items:center;gap:0.45rem;}
 .bsym{color:var(--btc);font-size:1.1em;}
 .wm-block{display:inline-block;line-height:1;}
@@ -92,71 +104,87 @@ body,header,#app,.mcell,.scell,.hzone-cell,.acell,.grid-row,.zones-row,.assets-g
   transition:background-color 0.35s ease,color 0.3s ease,border-color 0.3s ease;
 }
 /* INTERVAL */
-.isel{display:flex;gap:3px;align-items:center;margin-top:0.5rem;}
-.isel-lbl{font-family:'DM Mono',monospace;font-size:0.46rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--tx3);margin-right:3px;}
-.ibtn{font-family:'DM Mono',monospace;font-size:0.5rem;letter-spacing:0.07em;background:transparent;border:1px solid var(--b2);color:var(--tx3);padding:0.14rem 0.42rem;border-radius:4px;cursor:pointer;transition:all 0.18s;line-height:1.4;}
+.isel{display:flex;gap:3px;align-items:center;margin-top:0.3rem;}
+.isel-lbl{font-family:'DM Mono',monospace;font-size:clamp(0.38rem,min(0.65vw,1vh),0.55rem);letter-spacing:0.1em;text-transform:uppercase;color:var(--tx3);margin-right:3px;}
+.ibtn{font-family:'DM Mono',monospace;font-size:clamp(0.38rem,min(0.65vw,1vh),0.55rem);letter-spacing:0.07em;background:transparent;border:1px solid var(--b2);color:var(--tx3);padding:0.1rem 0.35rem;border-radius:4px;cursor:pointer;transition:all 0.18s;line-height:1.4;}
 .ibtn:hover{border-color:rgba(247,147,26,0.5);color:var(--btc);}
 .ibtn.active{background:rgba(247,147,26,0.14);border-color:var(--btc);color:var(--btc);}
 .ibtn.loading{opacity:0.4;pointer-events:none;}
 .isel-per{display:inline-flex;gap:3px;margin-left:2px;}
-.ibtn-per{font-family:'DM Mono',monospace;font-size:0.5rem;letter-spacing:0.07em;background:transparent;border:1px solid var(--b2);color:var(--tx3);padding:0.14rem 0.42rem;border-radius:4px;cursor:pointer;transition:all 0.18s;line-height:1.4;}
+.ibtn-per{font-family:'DM Mono',monospace;font-size:clamp(0.38rem,min(0.65vw,1vh),0.55rem);letter-spacing:0.07em;background:transparent;border:1px solid var(--b2);color:var(--tx3);padding:0.1rem 0.35rem;border-radius:4px;cursor:pointer;transition:all 0.18s;line-height:1.4;}
 .ibtn-per:hover{border-color:rgba(247,147,26,0.5);color:var(--btc);}
 .ibtn-per.active{background:rgba(247,147,26,0.14);border-color:var(--btc);color:var(--btc);}
-/* BTC PAGE ROWS */
-.grid-row{display:flex;gap:1px;background:var(--b1);border:1px solid var(--b1);border-radius:10px;overflow:hidden;margin-top:0.8rem;flex-wrap:wrap;}
-.mcell{background:var(--card);padding:1.3rem 1.6rem;flex:1 1 200px;min-width:0;position:relative;}
-.clbl{font-family:'DM Mono',monospace;font-size:0.55rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--tx3);margin-bottom:0.3rem;}
-.cval{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.2rem,5.5vw,4rem);line-height:0.92;letter-spacing:0.02em;color:var(--tx);transition:color 0.3s;}
-.cbadge{display:inline-flex;align-items:center;font-family:'DM Mono',monospace;font-size:0.62rem;padding:0.15rem 0.45rem;border-radius:4px;margin-top:0.35rem;font-weight:500;white-space:nowrap;}
+/* BTC PAGE ROWS — preenchem o espaço vertical disponível */
+.grid-row{display:flex;gap:1px;background:var(--b1);border:1px solid var(--b1);border-radius:10px;overflow:hidden;margin-top:0.4rem;flex-wrap:wrap;
+  -webkit-flex:1 1 0;flex:1 1 0;min-height:0;}
+.zones-wrap{-webkit-flex-shrink:0;flex-shrink:0;margin-top:0.4rem;}
+.zones-lbl{font-family:'DM Mono',monospace;font-size:clamp(0.38rem,min(0.6vw,0.9vh),0.55rem);letter-spacing:0.14em;text-transform:uppercase;color:var(--tx2);margin-bottom:0.12rem;text-align:center;}
+.mcell{background:var(--card);padding:clamp(0.4rem,1.2vh,1rem) clamp(0.6rem,1.2vw,1.4rem);
+  -webkit-flex:1 1 200px;flex:1 1 200px;min-width:0;min-height:0;position:relative;
+  display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;-webkit-justify-content:center;justify-content:center;}
+.clbl{font-family:'DM Mono',monospace;font-size:clamp(0.42rem,min(0.8vw,1.5vh),0.75rem);letter-spacing:0.16em;text-transform:uppercase;color:var(--tx3);margin-bottom:0.15rem;}
+.cval{font-family:'Bebas Neue',sans-serif;font-size:clamp(1.6rem,min(5vw,12vh),5.5rem);line-height:0.92;letter-spacing:0.02em;color:var(--tx);transition:color 0.3s;}
+.cbadge{display:inline-flex;align-items:center;font-family:'DM Mono',monospace;font-size:clamp(0.44rem,min(0.75vw,1.4vh),0.72rem);padding:0.12rem 0.4rem;border-radius:4px;margin-top:0.18rem;font-weight:500;white-space:nowrap;}
 .cbadge.pos{background:rgba(52,211,153,0.12);color:var(--grn);}
 .cbadge.neg{background:rgba(248,113,113,0.12);color:var(--red);}
 .cbadge.neu{background:rgba(255,255,255,0.05);color:var(--tx3);}
-.cinfo{margin-top:0.3rem;}
-.cinfo-item{font-family:'DM Mono',monospace;font-size:0.48rem;color:var(--tx3);line-height:1.7;}
+.cinfo{margin-top:0.15rem;}
+.cinfo-item{font-family:'DM Mono',monospace;font-size:clamp(0.38rem,min(0.65vw,1.2vh),0.6rem);color:var(--tx3);line-height:1.5;}
 .cinfo-item span{color:var(--tx2);}
-.mzone{font-family:'DM Mono',monospace;font-size:0.54rem;letter-spacing:0.04em;margin-top:0.3rem;}
+.mzone{font-family:'DM Mono',monospace;font-size:clamp(0.38rem,min(0.65vw,1.2vh),0.6rem);letter-spacing:0.04em;margin-top:0.15rem;}
 @keyframes upfl{0%{text-shadow:0 0 20px var(--grn);color:var(--grn);}100%{text-shadow:none;color:var(--tx);}}
 @keyframes downfl{0%{text-shadow:0 0 20px var(--red);color:var(--red);}100%{text-shadow:none;color:var(--tx);}}
 .ufl{animation:upfl 0.5s ease-out forwards;}.dfl{animation:downfl 0.5s ease-out forwards;}
-.scell{background:var(--card);padding:1.3rem 1.6rem;flex:1 1 150px;min-width:0;}
-.slbl-row{display:flex;align-items:center;gap:5px;margin-bottom:0.3rem;}
-.slbl{font-family:'DM Mono',monospace;font-size:0.55rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--tx3);}
-.sval{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.2rem,5.5vw,4rem);letter-spacing:0.02em;line-height:0.92;color:var(--tx);transition:color 0.3s;}
-.ssub{font-family:'DM Mono',monospace;font-size:0.54rem;color:var(--tx3);margin-top:0.35rem;}
+.scell{background:var(--card);padding:clamp(0.35rem,1.2vh,1rem) clamp(0.5rem,1vw,1.2rem);
+  -webkit-flex:1 1 150px;flex:1 1 150px;min-width:0;min-height:0;
+  display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;-webkit-justify-content:center;justify-content:center;}
+.slbl-row{display:flex;align-items:center;gap:5px;margin-bottom:0.15rem;}
+.slbl{font-family:'DM Mono',monospace;font-size:clamp(0.42rem,min(0.8vw,1.5vh),0.75rem);letter-spacing:0.14em;text-transform:uppercase;color:var(--tx3);}
+.sval{font-family:'Bebas Neue',sans-serif;font-size:clamp(1.6rem,min(5vw,12vh),5.5rem);letter-spacing:0.02em;line-height:0.92;color:var(--tx);transition:color 0.3s;}
+.ssub{font-family:'DM Mono',monospace;font-size:clamp(0.38rem,min(0.65vw,1.2vh),0.6rem);color:var(--tx3);margin-top:0.15rem;}
 /* ZONES ROW */
-.zones-row{display:flex;gap:1px;background:var(--b1);border:1px solid var(--b1);border-radius:10px;overflow:hidden;}
-.hzone-cell{background:var(--card);flex:1 1 0;min-width:0;padding:1.1rem 1.1rem 0.9rem;position:relative;overflow:hidden;border-bottom:4px solid transparent;transition:all 0.3s;cursor:default;}
+.zones-row{display:flex;gap:1px;background:var(--b1);border:1px solid var(--b1);border-radius:10px;overflow:hidden;
+  -webkit-flex:0 0 auto;flex:0 0 auto;}
+.hzone-cell{background:var(--card);flex:1 1 0;min-width:0;padding:clamp(0.4rem,1.2vh,1rem) clamp(0.5rem,0.9vw,1.1rem);position:relative;overflow:hidden;border-bottom:4px solid transparent;transition:all 0.3s;cursor:default;}
 .hzone-cell::before{content:'';position:absolute;inset:0;background:var(--hzc,transparent);opacity:0.10;pointer-events:none;transition:opacity 0.3s;}
 .hzone-cell.hz-active::before{opacity:0.22;}
-.hz-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:0.15rem;}
-.hz-name{font-family:'DM Mono',monospace;font-size:0.66rem;letter-spacing:0.1em;text-transform:uppercase;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.hz-mult{font-family:'DM Mono',monospace;font-size:0.66rem;opacity:0.6;flex-shrink:0;margin-left:4px;}
-.hz-track{position:relative;height:1.1rem;margin:0.05rem 0;}
+.hz-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:0.1rem;}
+.hz-name{font-family:'DM Mono',monospace;font-size:clamp(0.42rem,min(0.8vw,1.3vh),0.75rem);letter-spacing:0.1em;text-transform:uppercase;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.hz-mult{font-family:'DM Mono',monospace;font-size:clamp(0.42rem,min(0.8vw,1.3vh),0.75rem);opacity:0.6;flex-shrink:0;margin-left:4px;}
+.hz-track{position:relative;height:0.9rem;margin:0.03rem 0;}
 .hz-track-bar{position:absolute;left:0;right:0;top:50%;height:1px;background:currentColor;opacity:0.2;border-radius:1px;}
-.hz-arrow{position:absolute;top:50%;transform:translateY(-50%);font-size:1.0rem;font-weight:900;line-height:1;text-shadow:0 0 6px currentColor;transition:left 0.6s cubic-bezier(0.4,0,0.2,1);display:none;}
+.hz-arrow{position:absolute;top:50%;transform:translateY(-50%);font-size:0.85rem;font-weight:900;line-height:1;text-shadow:0 0 6px currentColor;transition:left 0.6s cubic-bezier(0.4,0,0.2,1);display:none;}
 .hzone-cell.hz-active .hz-arrow{display:block;animation:arrowpulse 1.6s ease-in-out infinite;}
 @keyframes arrowpulse{0%,100%{opacity:1;text-shadow:0 0 4px currentColor,0 0 8px currentColor;}50%{opacity:0.35;text-shadow:0 0 2px currentColor;}}
-.hz-price{font-family:'Bebas Neue',sans-serif;font-size:clamp(1.6rem,2.8vw,3.2rem);letter-spacing:0.02em;line-height:1;color:var(--tx);margin-top:0.1rem;}
+.hz-price{font-family:'Bebas Neue',sans-serif;font-size:clamp(1rem,min(2.4vw,5.5vh),3.2rem);letter-spacing:0.02em;line-height:1;color:var(--tx);margin-top:0.05rem;}
 .hzone-cell.hz-active .hz-price{color:var(--hzc);}
-.hz-dist{font-family:'DM Mono',monospace;font-size:0.72rem;opacity:0.9;white-space:nowrap;margin-top:0.1rem;font-weight:500;}
-.hz-range{font-family:'DM Mono',monospace;font-size:0.60rem;color:rgba(255,255,255,0.5);margin-top:0.05rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.hz-dist{font-family:'DM Mono',monospace;font-size:clamp(0.4rem,min(0.7vw,1.4vh),0.72rem);opacity:0.9;white-space:nowrap;margin-top:0.04rem;font-weight:500;}
+.hz-range{font-family:'DM Mono',monospace;font-size:clamp(0.36rem,min(0.6vw,1.1vh),0.6rem);color:rgba(255,255,255,0.5);margin-top:0.03rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 /* ASSETS PAGE */
-#assetsPanel{display:none;}
-.assets-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--b1);border:1px solid var(--b1);border-radius:10px;overflow:hidden;margin-top:0.8rem;}
-.acell{background:var(--card);padding:1.1rem 1.3rem;position:relative;min-width:0;}
+#assetsPanel{display:none;-webkit-flex:1 1 0;flex:1 1 0;min-height:0;
+  -webkit-flex-direction:column;flex-direction:column;overflow:hidden;}
+#mainPanel{-webkit-flex:1 1 0;flex:1 1 0;min-height:0;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;overflow:hidden;}
+.assets-grid{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);
+  gap:1px;background:var(--b1);border:1px solid var(--b1);border-radius:10px;overflow:hidden;
+  margin-top:0.4rem;
+  -webkit-flex:1 1 0;flex:1 1 0;min-height:0;}
+.acell{background:var(--card);padding:clamp(0.5rem,1.6vh,1.4rem) clamp(0.7rem,1.4vw,1.6rem);
+  position:relative;min-width:0;min-height:0;
+  display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;
+  -webkit-justify-content:center;justify-content:center;}
 .acell-ctrl{border-bottom:3px solid rgba(45,212,191,0.5);}
-.acell-lbl{font-family:'DM Mono',monospace;font-size:0.55rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--tx3);margin-bottom:0.25rem;padding-right:1.4rem;line-height:1.8;}
-.acell-val{font-family:'Bebas Neue',sans-serif;font-size:clamp(1.9rem,4.2vw,3.4rem);line-height:0.92;letter-spacing:0.02em;color:var(--tx);transition:color 0.3s;}
-.acell-badge{display:inline-flex;align-items:center;font-family:'DM Mono',monospace;font-size:0.58rem;padding:0.12rem 0.4rem;border-radius:4px;margin-top:0.2rem;font-weight:500;white-space:nowrap;}
+.acell-lbl{font-family:'DM Mono',monospace;font-size:clamp(0.42rem,min(0.85vw,1.6vh),0.8rem);letter-spacing:0.16em;text-transform:uppercase;color:var(--tx3);margin-bottom:0.2rem;padding-right:2.6rem;line-height:1.7;}
+.acell-val{font-family:'Bebas Neue',sans-serif;font-size:clamp(1.6rem,min(4.6vw,11vh),6rem);line-height:0.92;letter-spacing:0.02em;color:var(--tx);transition:color 0.3s;}
+.acell-badge{display:inline-flex;align-items:center;font-family:'DM Mono',monospace;font-size:clamp(0.38rem,min(0.65vw,1.3vh),0.62rem);padding:0.1rem 0.35rem;border-radius:4px;margin-top:0.15rem;font-weight:500;white-space:nowrap;}
 .acell-badge.pos{background:rgba(52,211,153,0.12);color:var(--grn);}
 .acell-badge.neg{background:rgba(248,113,113,0.12);color:var(--red);}
-.acell-unit{font-family:'DM Mono',monospace;font-size:0.52rem;color:var(--tx3);font-style:italic;margin-top:0.15rem;letter-spacing:0.04em;}
-.acell-var{display:inline-flex;align-items:center;gap:0.25rem;font-family:'DM Mono',monospace;font-size:0.62rem;padding:0.15rem 0.45rem;border-radius:4px;margin-top:0.28rem;font-weight:500;white-space:nowrap;}
+.acell-unit{font-family:'DM Mono',monospace;font-size:clamp(0.38rem,min(0.7vw,1.3vh),0.65rem);color:var(--tx3);font-style:italic;margin-top:0.1rem;letter-spacing:0.04em;}
+.acell-var{display:inline-flex;align-items:center;gap:0.25rem;font-family:'DM Mono',monospace;font-size:clamp(0.42rem,min(0.85vw,1.6vh),0.8rem);padding:0.15rem 0.45rem;border-radius:4px;margin-top:0.25rem;align-self:flex-start;font-weight:500;white-space:nowrap;}
 .acell-var.pos{background:rgba(52,211,153,0.12);color:var(--grn);}
 .acell-var.neg{background:rgba(248,113,113,0.12);color:var(--red);}
 .acell-var.neu{background:rgba(255,255,255,0.04);color:var(--tx3);font-style:italic;}
-.acell-var-lbl{font-size:0.48rem;opacity:0.7;}
-.acell-tag{display:inline-block;font-family:'DM Mono',monospace;font-size:0.42rem;letter-spacing:0.1em;text-transform:uppercase;padding:0.08rem 0.35rem;border-radius:3px;margin-right:3px;border:1px solid;}
+.acell-var-lbl{font-size:0.8em;opacity:0.7;}
+.acell-tag{display:inline-block;font-family:'DM Mono',monospace;font-size:0.78em;letter-spacing:0.1em;text-transform:uppercase;padding:0.08rem 0.35rem;border-radius:3px;margin-right:3px;border:1px solid;}
 .tag-ctrl  {color:#2dd4bf;border-color:rgba(45,212,191,0.35);background:rgba(45,212,191,0.07);}
 .tag-crypto{color:#f7931a;border-color:rgba(247,147,26,0.3);background:rgba(247,147,26,0.06);}
 .tag-metal {color:#fbbf24;border-color:rgba(251,191,36,0.3);background:rgba(251,191,36,0.06);}
@@ -164,12 +192,12 @@ body,header,#app,.mcell,.scell,.hzone-cell,.acell,.grid-row,.zones-row,.assets-g
 .tag-index {color:#60a5fa;border-color:rgba(96,165,250,0.3);background:rgba(96,165,250,0.06);}
 .tag-agri  {color:#34d399;border-color:rgba(52,211,153,0.3);background:rgba(52,211,153,0.06);}
 .cur-sel{display:flex;gap:3px;align-items:center;margin-top:0.4rem;}
-.cur-lbl{font-family:'DM Mono',monospace;font-size:0.46rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--tx3);margin-right:3px;}
-.cbtn{font-family:'DM Mono',monospace;font-size:0.58rem;letter-spacing:0.08em;font-weight:500;background:transparent;border:1px solid var(--b2);color:var(--tx3);padding:0.18rem 0.55rem;border-radius:4px;cursor:pointer;transition:all 0.18s;line-height:1.5;}
+.cur-lbl{font-family:'DM Mono',monospace;font-size:clamp(0.38rem,min(0.65vw,1.2vh),0.6rem);letter-spacing:0.1em;text-transform:uppercase;color:var(--tx3);margin-right:3px;}
+.cbtn{font-family:'DM Mono',monospace;font-size:clamp(0.42rem,min(0.8vw,1.5vh),0.75rem);letter-spacing:0.08em;font-weight:500;background:transparent;border:1px solid var(--b2);color:var(--tx3);padding:0.18rem 0.55rem;border-radius:4px;cursor:pointer;transition:all 0.18s;line-height:1.5;}
 .cbtn:hover{border-color:rgba(45,212,191,0.5);color:var(--teal);}
 .cbtn.active{background:rgba(45,212,191,0.12);border-color:var(--teal);color:var(--teal);}
-.acell-iv{display:flex;gap:2px;margin-top:0.3rem;}
-.aibtn{font-family:'DM Mono',monospace;font-size:0.44rem;letter-spacing:0.05em;background:transparent;border:1px solid var(--b2);color:var(--tx3);padding:0.1rem 0.32rem;border-radius:3px;cursor:pointer;line-height:1.4;transition:all 0.18s;}
+.acell-iv{display:flex;gap:3px;margin-top:0.35rem;}
+.aibtn{font-family:'DM Mono',monospace;font-size:clamp(0.38rem,min(0.7vw,1.3vh),0.65rem);letter-spacing:0.05em;background:transparent;border:1px solid var(--b2);color:var(--tx3);padding:0.1rem 0.32rem;border-radius:3px;cursor:pointer;line-height:1.4;transition:all 0.18s;}
 .aibtn.active{background:rgba(45,212,191,0.1);border-color:var(--teal);color:var(--teal);}
 .info-btn{position:absolute;top:0.7rem;right:0.7rem;width:18px;height:18px;border-radius:50%;border:1px solid rgba(180,190,220,0.9);background:transparent;color:rgba(180,190,220,0.85);font-family:'DM Mono',monospace;font-size:0.6rem;cursor:pointer;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;transition:all 0.2s;line-height:1;padding:0;z-index:2;font-weight:400;}
 .info-btn:hover,.info-btn.active{border-color:rgba(220,230,255,0.9);color:rgba(220,230,255,1);background:rgba(160,170,210,0.1);}
@@ -197,32 +225,32 @@ body,header,#app,.mcell,.scell,.hzone-cell,.acell,.grid-row,.zones-row,.assets-g
 
 
 /* FOOTER */
-footer{border-top:1px solid var(--b1);padding:0.55rem 0;margin-top:0.35rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:0.3rem;}
-.fn{font-family:'DM Mono',monospace;font-size:0.44rem;color:var(--tx3);}
+footer{border-top:1px solid var(--b1);padding:0.3rem 0;margin-top:0.3rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:0.2rem;flex-shrink:0;}
+.fn{font-family:'DM Mono',monospace;font-size:clamp(0.34rem,min(0.55vw,0.85vh),0.5rem);color:var(--tx3);}
 .hidden{display:none!important;}
-body.fs-mode{overflow:hidden;}
-body.fs-mode #app{max-width:100%;padding:0 0.8rem;height:100vh;display:flex;flex-direction:column;justify-content:center;}
-body.fs-mode header{padding:0.5rem 0 0.45rem;flex-shrink:0;}
-body.fs-mode .grid-row,body.fs-mode .zones-row,body.fs-mode .assets-grid{margin-top:0.5rem;flex-shrink:0;}
-body.fs-mode footer{flex-shrink:0;}
-body.fs-mode .mcell{padding:0.9rem 1.1rem;}
-body.fs-mode .cval,body.fs-mode .sval{font-size:clamp(2.4rem,6vw,4.8rem);}
-body.fs-mode .scell{padding:0.7rem 1rem;}
-@media(max-width:900px){.zones-row{flex-wrap:wrap;}.hzone-cell{flex:1 1 30%;}.assets-grid{grid-template-columns:repeat(3,1fr);}}
-@media(max-width:700px){.mcell{flex:1 1 48%;padding:0.9rem 1rem;}.scell{flex:1 1 45%;}.cval,.sval{font-size:clamp(1.8rem,7vw,3.4rem);}.hzone-cell{flex:1 1 45%;}.assets-grid{grid-template-columns:repeat(2,1fr);}}
-@media(max-width:440px){.mcell{flex:1 1 100%;}header{flex-direction:column;align-items:flex-start;}.hzone-cell{flex:1 1 100%;}.assets-grid{grid-template-columns:repeat(1,1fr);}}
+
+/* ── VIEWPORT FIX + PWA ── */
+/* fs-mode: mantido para compatibilidade mas #app já é quadro por padrão */
+body.fs-mode #app{max-width:100%;padding:0 0.8rem;}
+body.fs-mode header{padding:0.4rem 0 0.35rem;}
+
+/* ── BOTÃO INSTALAR ── */
+.inst-btn{background:rgba(52,211,153,0.09);border:1px solid rgba(52,211,153,0.4);border-radius:999px;
+  color:#34d399;padding:0.25rem 0.55rem;cursor:pointer;display:none;
+  -webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;
+  -webkit-transition:all 0.2s;transition:all 0.2s;}
+.inst-btn.visible{display:-webkit-inline-flex;display:inline-flex;}
+.inst-btn:hover{background:rgba(52,211,153,0.18);border-color:#34d399;}
+.inst-btn:active{opacity:0.7;}
 
 /* ── FULLSCREEN ── */
-:-webkit-full-screen { width:100vw !important; height:100vh !important; }
-:fullscreen { width:100vw !important; height:100vh !important; }
-:-webkit-full-screen body { overflow-y:auto !important; -webkit-overflow-scrolling:touch !important; }
-:fullscreen body { overflow-y:auto !important; }
-:-webkit-full-screen html { overflow-y:auto !important; }
-:fullscreen html { overflow-y:auto !important; }
-:-webkit-full-screen #app { height:auto !important; overflow-y:visible !important; justify-content:flex-start !important; }
-:fullscreen #app { height:auto !important; overflow-y:visible !important; justify-content:flex-start !important; }
+:-webkit-full-screen{width:100vw!important;height:100vh!important;}
+:fullscreen{width:100vw!important;height:100vh!important;}
 
-
+/* ── RESPONSIVO ── */
+@media(max-width:900px){.zones-row{flex-wrap:wrap;}.hzone-cell{flex:1 1 30%;}.assets-grid{grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(3,1fr);}}
+@media(max-width:700px){.mcell{flex:1 1 48%;}.scell{flex:1 1 45%;}.hzone-cell{flex:1 1 45%;}.assets-grid{grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(3,1fr);}}
+@media(max-width:440px){.mcell{flex:1 1 100%;}header{flex-direction:column;align-items:flex-start;}.hzone-cell{flex:1 1 100%;}.assets-grid{grid-template-columns:repeat(1,1fr);grid-template-rows:repeat(6,1fr);}}
 </style>
 </head>
 <body>
@@ -264,6 +292,9 @@ body.fs-mode .scell{padding:0.7rem 1rem;}
     <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" title="Alternar tema"></button>
     <div class="hdr-gap"></div>
     <button class="fs-btn" id="fsBtn" onclick="toggleFS()"></button>
+    <button class="inst-btn" id="instBtn" onclick="installPWA()" title="Instalar como app">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg>
+    </button>
   </div>
 </header>
 
@@ -335,8 +366,8 @@ body.fs-mode .scell{padding:0.7rem 1rem;}
       <div class="ssub" style="display:flex;align-items:center;gap:6px;">M&#233;dia simples &#183; 200d <div class="isel-cur"><button class="ibtn-per active" id="maCurUsd" onclick="setMaCur('USD')">USD</button><button class="ibtn-per" id="maCurBrl" onclick="setMaCur('BRL')">BRL</button></div></div>
     </div>
   </div>
-  <div style="margin-top:0.5rem">
-    <div style="font-family:'DM Mono',monospace;font-size:0.55rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--tx2);margin-bottom:0.15rem;text-align:center">Zonas de Pre&#231;o &#183; MA200</div>
+  <div class="zones-wrap">
+    <div class="zones-lbl">Zonas de Pre&#231;o &#183; MA200</div>
     <div class="zones-row" id="hZonesRow"></div>
   </div>
 </div>
@@ -389,6 +420,8 @@ var CTRL={
   tip:'Controlador global da p\u00e1gina. Selecione BRL, USD ou EUR para converter todos os valores simultaneamente. Taxa obtida ao vivo da Binance e Frankfurter.'
 };
 
+/* off:true = ativo desligado (dependia de proxy CORS para o Yahoo, que deixou de funcionar).
+   Definições mantidas para religar quando houver uma fonte sem proxy. */
 var ASSET_LIST=[
   {id:'btc',label:'Bitcoin',tag:'Cripto',tagClass:'tag-crypto',iv:true,
    unit:'por unidade (BTC)',
@@ -398,39 +431,39 @@ var ASSET_LIST=[
    unit:'por unidade (ETH)',
    vals:{BRL:'-',USD:'-',EUR:'-'},_usdPrice:0,badge:'neu',badgeTxt:'\u2014',sub:'Binance \u00b7 aggTrade ao vivo',
    tip:'Unidade: 1 Ether inteiro \u2014 tamb\u00e9m divis\u00edvel em fra\u00e7\u00f5es menores.\nA maior plataforma de contratos inteligentes do mundo. Base de DeFi, NFTs e tokeniza\u00e7\u00e3o de ativos. Seu desempenho reflete a sa\u00fade do ecossistema cripto al\u00e9m do Bitcoin.'},
-  {id:'gold',label:'Ouro',tag:'Metal',tagClass:'tag-metal',iv:false,
+  {id:'gold',label:'Ouro',tag:'Metal',tagClass:'tag-metal',iv:false,spot:'XAU',varSrc:'pax-gold',varLbl:'PAXG',
    unit:'por troy oz \u00b7 1 oz = 31,1 g',
-   vals:{BRL:'-',USD:'-',EUR:'-'},_usdPrice:0,badge:'neu',badgeTxt:'\u2014',sub:'Yahoo Finance \u00b7 futuros GC',
+   vals:{BRL:'-',USD:'-',EUR:'-'},_usdPrice:0,badge:'neu',badgeTxt:'\u2014',sub:'gold-api.com \u00b7 spot',
    tip:'Unidade: 1 on\u00e7a troy (troy oz) = 31,1 gramas. \u00c9 o padr\u00e3o internacional para metais preciosos desde o s\u00e9culo XV.\nReserva de valor milenar adotada por bancos centrais do mundo todo. Sobe em crises, guerras e quando o d\u00f3lar enfraquece. Principal term\u00f4metro global de medo e incerteza.'},
-  {id:'silver',label:'Prata',tag:'Metal',tagClass:'tag-metal',iv:false,
+  {id:'silver',label:'Prata',tag:'Metal',tagClass:'tag-metal',iv:false,spot:'XAG',varSrc:'kinesis-silver',varLbl:'KAG',
    unit:'por troy oz \u00b7 1 oz = 31,1 g',
-   vals:{BRL:'-',USD:'-',EUR:'-'},_usdPrice:0,badge:'neu',badgeTxt:'\u2014',sub:'Yahoo Finance \u00b7 futuros SI',
+   vals:{BRL:'-',USD:'-',EUR:'-'},_usdPrice:0,badge:'neu',badgeTxt:'\u2014',sub:'gold-api.com \u00b7 spot',
    tip:'Unidade: 1 on\u00e7a troy (troy oz) = 31,1 gramas. O mesmo padr\u00e3o do ouro, usado em todos os mercados de metais preciosos.\nMeio-termo entre metal precioso e industrial. Segue o ouro em crises mas com maior volatilidade. Demanda crescente em pain\u00e9is solares e eletr\u00f4nicos.'},
-  {id:'copper',label:'Cobre',tag:'Metal',tagClass:'tag-metal',iv:false,
+  {id:'copper',label:'Cobre',tag:'Metal',tagClass:'tag-metal',iv:false,spot:'HG',varSrc:null,
    unit:'por libra \u00b7 1 lb = 453,6 g',
-   vals:{BRL:'-',USD:'-',EUR:'-'},_usdPrice:0,badge:'neu',badgeTxt:'\u2014',sub:'Yahoo Finance \u00b7 futuros HG',
+   vals:{BRL:'-',USD:'-',EUR:'-'},_usdPrice:0,badge:'neu',badgeTxt:'\u2014',sub:'gold-api.com \u00b7 spot',
    tip:'Unidade: 1 libra (lb) = 453,6 gramas. Futuros de cobre s\u00e3o cotados em libras no mercado americano (COMEX).\nPresente em toda constru\u00e7\u00e3o e eletr\u00f4nico do planeta. Sua queda antecipa recess\u00f5es globais antes de qualquer outro indicador.'},
-  {id:'wti',label:'Petr\u00f3leo Brent',tag:'Energia',tagClass:'tag-energy',iv:false,
+  {id:'wti',off:true,label:'Petr\u00f3leo Brent',tag:'Energia',tagClass:'tag-energy',iv:false,
    unit:'por barril \u00b7 1 barril = 158,99 L',
    vals:{BRL:'-',USD:'-',EUR:'-'},_usdPrice:0,badge:'neu',badgeTxt:'\u2014',sub:'Yahoo Finance \u00b7 futuros BZ (Brent)',
    tip:'Unidade: 1 barril de petr\u00f3leo = 158,99 litros (42 gal\u00f5es americanos). \u00c9 a unidade padr\u00e3o do mercado de petr\u00f3leo desde o s\u00e9culo XIX.\nBenchmark global \u2014 referencia mais de 70% do petr\u00f3leo negociado mundialmente. Extra\u00eddo do Mar do Norte, \u00e9 a base de pre\u00e7o para Europa, \u00c1sia e Oriente M\u00e9dio.\nDiferente do WTI (americano), o Brent reflete melhor o mercado internacional e costuma ser negociado com pr\u00eamio de $5\u201310 sobre o WTI.'},
-  {id:'gas',label:'G\u00e1s Natural',tag:'Energia',tagClass:'tag-energy',iv:false,
+  {id:'gas',off:true,label:'G\u00e1s Natural',tag:'Energia',tagClass:'tag-energy',iv:false,
    unit:'por MMBtu \u00b7 \u2248 293 kWh',
    vals:{BRL:'-',USD:'-',EUR:'-'},_usdPrice:0,badge:'neu',badgeTxt:'\u2014',sub:'Yahoo Finance \u00b7 futuros NG',
    tip:'Unidade: 1 MMBtu (Milh\u00e3o de BTU British Thermal Unit) \u2248 293 kWh de energia. \u00c9 o padr\u00e3o do mercado americano de g\u00e1s natural (NYMEX).\nEnergia de transi\u00e7\u00e3o entre petr\u00f3leo e renov\u00e1veis. Cr\u00edtico para aquecimento europeu e gera\u00e7\u00e3o el\u00e9trica. Alta volatilidade sazonal e forte sensibilidade a conflitos geopol\u00edticos.'},
-  {id:'sp500',label:'S&P 500',tag:'\u00cdndice',tagClass:'tag-index',iv:false,
+  {id:'sp500',off:true,label:'S&P 500',tag:'\u00cdndice',tagClass:'tag-index',iv:false,
    unit:'pontos do \u00edndice',
    vals:{BRL:'-',USD:'-',EUR:'-'},_usdPrice:0,badge:'neu',badgeTxt:'\u2014',sub:'Yahoo Finance \u00b7 fechamento NY',
    tip:'Unidade: pontos do \u00edndice \u2014 n\u00e3o \u00e9 um pre\u00e7o direto, mas uma pontua\u00e7\u00e3o calculada com base no valor de mercado das 500 empresas que comp\u00f5em o \u00edndice.\n\u00cdndice das 500 maiores empresas americanas. Benchmark universal de performance \u2014 fundos do mundo todo se medem contra ele. Sua queda arrasta mercados emergentes e cripto.'},
-  {id:'nasdaq',label:'Nasdaq',tag:'\u00cdndice',tagClass:'tag-index',iv:false,
+  {id:'nasdaq',off:true,label:'Nasdaq',tag:'\u00cdndice',tagClass:'tag-index',iv:false,
    unit:'pontos do \u00edndice',
    vals:{BRL:'-',USD:'-',EUR:'-'},_usdPrice:0,badge:'neu',badgeTxt:'\u2014',sub:'Yahoo Finance \u00b7 fechamento NY',
    tip:'Unidade: pontos do \u00edndice \u2014 representa a pontua\u00e7\u00e3o composta pelas empresas de tecnologia listadas na bolsa Nasdaq, lideradas por Apple, Nvidia, Microsoft e Google.\nConcentra as gigantes da tecnologia global. Alta correla\u00e7\u00e3o com Bitcoin em momentos de stress. Quando cai, ativos de risco globais costumam seguir.'},
-  {id:'wheat',label:'Trigo',tag:'Agr\u00edcola',tagClass:'tag-agri',iv:false,
+  {id:'wheat',off:true,label:'Trigo',tag:'Agr\u00edcola',tagClass:'tag-agri',iv:false,
    unit:'por bushel \u00b7 1 bushel = 27,2 kg',
    vals:{BRL:'-',USD:'-',EUR:'-'},_usdPrice:0,badge:'neu',badgeTxt:'\u2014',sub:'Yahoo Finance \u00b7 futuros ZW',
    tip:'Unidade: 1 bushel de trigo = 27,2 kg (60 libras). \u00c9 a medida tradicional de gr\u00e3os nos EUA, usada em todos os contratos futuros agr\u00edcolas.\nAlimento base de 35% da humanidade. Guerras, secas e geopol\u00edtica afetam diretamente seu pre\u00e7o. O conflito R\u00fassia-Ucr\u00e2nia em 2022 mostrou o impacto global de uma disruption no trigo.'},
-  {id:'soy',label:'Soja',tag:'Agr\u00edcola',tagClass:'tag-agri',iv:false,
+  {id:'soy',off:true,label:'Soja',tag:'Agr\u00edcola',tagClass:'tag-agri',iv:false,
    unit:'por bushel \u00b7 1 bushel = 27,2 kg',
    vals:{BRL:'-',USD:'-',EUR:'-'},_usdPrice:0,badge:'neu',badgeTxt:'\u2014',sub:'Yahoo Finance \u00b7 futuros ZS',
    tip:'Unidade: 1 bushel de soja = 27,2 kg (60 libras). Mesmo padr\u00e3o do trigo, usado nos contratos da CBOT (Chicago Board of Trade).\nCommodity agr\u00edcola mais importante para o Brasil \u2014 maior exportador mundial. Base de ra\u00e7\u00e3o animal e \u00f3leo vegetal. Seu pre\u00e7o afeta diretamente o agroneg\u00f3cio e o c\u00e2mbio brasileiro.'}
@@ -474,6 +507,8 @@ function getMarketHours(){
   };
 }
 var MARKET_HOURS=getMarketHours();
+/* Recalcula a cada hora: em uso contínuo (quadro) a mudança de horário de verão dos EUA é refletida */
+setInterval(function(){MARKET_HOURS=getMarketHours();},3600000);
 
 function isMarketOpen(id){
   var mh=MARKET_HOURS[id];
@@ -496,11 +531,14 @@ function isMarketOpen(id){
   if(mh.open2&&mh.close2){
     var open2=mh.open2.h*60+mh.open2.m;
     var close2=mh.close2.h*60+mh.close2.m;
-    if(mins>=open2&&mins<close2)return true;
+    if(day>=1&&day<=5&&mins>=open2&&mins<close2)return true;
   }
   var openMins=mh.open.h*60+mh.open.m;
   var closeMins=mh.close.h*60+mh.close.m;
   if(mh.nextDay){
+    /* Sessão atravessa a madrugada: abre domingo à noite, fecha sexta à tarde */
+    if(day===0)return mins>=openMins;
+    if(day===5)return mins<closeMins;
     return mins>=openMins||mins<closeMins;
   } else {
     return mins>=openMins&&mins<closeMins;
@@ -581,9 +619,9 @@ function setMode(m){
   if(m==='assets'){
     S.mode='assets';
     killWS();
-    g('assetsBtn').classList.add('mode-active');    g('assetsPanel').style.display='block';
+    g('assetsBtn').classList.add('mode-active');    g('assetsPanel').style.display='flex';
     setPill('wait','Assets');
-    g('footerSrc').innerHTML='Assets: Binance &middot; Yahoo Finance &middot; MetalsAPI &nbsp;<span class="footer-tip-wrap"><button class="footer-tip-btn" onclick="toggleFooterTip(event)">hor&aacute;rios &#9432;</button><div class="footer-tip-box" id="footerTipBox"></div></span>';buildFooterTip();
+    g('footerSrc').innerHTML='Assets: Binance &middot; gold-api.com &middot; CoinGecko &nbsp;<span class="footer-tip-wrap"><button class="footer-tip-btn" onclick="toggleFooterTip(event)">hor&aacute;rios &#9432;</button><div class="footer-tip-box" id="footerTipBox"></div></span>';buildFooterTip();
     if(!S.assetsDomBuilt){buildAssetsGrid();S.assetsDomBuilt=true;}
     fetchAssetsData();
     startClockTick();
@@ -592,7 +630,7 @@ function setMode(m){
     killAssetsWS();
     stopClockTick();
     g('mainBtn').classList.add('mode-active');
-    g('mainPanel').style.display='block';
+    g('mainPanel').style.display='flex';
     g('footerSrc').textContent='Pre\u00e7o: Binance WebSocket (aggTrade) \u00b7 Hist\u00f3rico: Binance REST \u2192 CoinGecko \u2192 Kraken';
     connectWS();connectVolWS();startCountdown();
   }
@@ -701,26 +739,23 @@ function ivHtmlAsset(id,full){
 }
 
 /* ── ASSET VARIATION ── */
-/* Store per-asset interval state and cached close prices */
-var A_IV={};   /* id -> current interval string */
-var A_CLOSE={}; /* id:iv -> close price USD */
-
-/* Interval -> Yahoo range/interval params */
-var IV_YAHOO={'1d':{range:'5d',interval:'1d'},'1s':{range:'2mo',interval:'1wk'},'1m':{range:'6mo',interval:'1mo'}};
+var A_IV={};    /* id -> intervalo selecionado */
+var A_CLOSE={}; /* id:iv -> fechamento de referência (USD; BRL para 'cur') — Binance */
+var A_PCT={};   /* id -> {'1d':%,'1s':%,'1m':%} — metais, variação pronta via CoinGecko */
 /* Interval -> Binance kline interval */
 var IV_BIN={'1h':'1h','1d':'1d','1s':'1w','1m':'1M'};
 /* Interval -> display label */
 var IV_LBL={'1h':'1h','1d':'1d','1s':'1 semana','1m':'1 mês'};
+var IV_PCT_LBL={'1d':'24h','1s':'7 dias','1m':'30 dias'};
+
+function assetById(id){for(var i=0;i<ASSET_LIST.length;i++){if(ASSET_LIST[i].id===id)return ASSET_LIST[i];}return null;}
 
 function selectAssetIv(id,iv,btn){
-  /* Update active button */
   var cell=document.getElementById('cell-'+id);
-  if(cell)cell.querySelectorAll('.aibtn').forEach(function(b){b.classList.remove('active');});
+  if(cell){var bs=cell.querySelectorAll('.aibtn');for(var i=0;i<bs.length;i++)bs[i].classList.remove('active');}
   if(btn)btn.classList.add('active');
   A_IV[id]=iv;
-  /* Show loading state */
-  setVarBadge(id,'neu','calculando\u2026');
-  /* Fetch variation for this id+iv */
+  setVarBadge(id,'neu','calculando…');
   fetchAssetVar(id,iv);
 }
 
@@ -735,75 +770,50 @@ function renderVarBadge(id,currentUsd,closeUsd,iv){
   if(!currentUsd||!closeUsd||isNaN(currentUsd)||isNaN(closeUsd)){setVarBadge(id,'neu','<span class="acell-var-lbl">sem dados</span>');return;}
   var chg=(currentUsd-closeUsd)/closeUsd*100;
   var pos=chg>=0;
-  var arrow=pos?'\u25b2':'\u25bc';
-  var sign=pos?'+':'';
-  var cls=pos?'pos':'neg';
   var lbl=IV_LBL[iv]||iv;
-  setVarBadge(id,cls,arrow+' '+sign+chg.toFixed(2)+'%<span class="acell-var-lbl">\u00a0vs fechamento '+lbl+'</span>');
+  setVarBadge(id,pos?'pos':'neg',(pos?'▲ +':'▼ ')+chg.toFixed(2)+'%<span class="acell-var-lbl"> vs fechamento '+lbl+'</span>');
+}
+
+/* Variação percentual já calculada pela fonte (metais) */
+function renderPctBadge(id,pct,iv,src){
+  if(pct==null||isNaN(pct)){setVarBadge(id,'neu','<span class="acell-var-lbl">sem dados</span>');return;}
+  var pos=pct>=0;
+  setVarBadge(id,pos?'pos':'neg',(pos?'▲ +':'▼ ')+pct.toFixed(2)+'%<span class="acell-var-lbl"> em '+(IV_PCT_LBL[iv]||iv)+' · via '+src+'</span>');
 }
 
 async function fetchAssetVar(id,iv){
-  var cacheKey=id+':'+iv;
-  var a=ASSET_LIST.find(function(x){return x.id===id;})||{};
-
-  /* Serve from cache if available */
-  if(A_CLOSE[cacheKey]!==undefined){
-    var curPrice=(id==='cur')?(S_assets.usdBrl||S.usdBrl||0):(a._usdPrice||0);
-    renderVarBadge(id,curPrice,A_CLOSE[cacheKey],iv);
+  var a=assetById(id)||{};
+  /* Metais: variação vem do CoinGecko (token lastreado); cobre não tem fonte sem proxy */
+  if(a.spot){
+    if(!a.varSrc){setVarBadge(id,'neu','<span class="acell-var-lbl">variação indisponível</span>');return;}
+    var pc=A_PCT[id];
+    if(pc)renderPctBadge(id,pc[iv],iv,a.varLbl);
+    else setVarBadge(id,'neu','<span class="acell-var-lbl">sem dados</span>');
     return;
   }
-  try{
-    var closeUsd=null;
-
-    if(id==='btc'||id==='eth'||id==='cur'){
-      /* Binance klines — direct, no proxy needed */
-      var sym=id==='btc'?'BTCUSDT':id==='eth'?'ETHUSDT':'USDTBRL';
-      var r=await fetch('https://api.binance.com/api/v3/klines?symbol='+sym+'&interval='+IV_BIN[iv]+'&limit=2');
-      if(r.ok){var d=await r.json();if(d&&d[0])closeUsd=parseFloat(d[0][4]);}
-
-    } else {
-      /* Commodities — Yahoo v8/chart with historical range via proxyFetch */
-      var ySym=({'gold':'GC=F','silver':'SI=F','copper':'HG=F','wti':'BZ=F','gas':'NG=F',
-                 'sp500':'^GSPC','nasdaq':'^IXIC','wheat':'ZW=F','soy':'ZS=F'})[id];
-      if(ySym){
-        var yp=IV_YAHOO[iv];
-        closeUsd=await proxyFetchSeq(
-          'https://query1.finance.yahoo.com/v8/finance/chart/'+ySym+'?interval='+yp.interval+'&range='+yp.range,
-          parseYahooClose
-        );
-        if(!closeUsd){
-          closeUsd=await proxyFetchSeq(
-            'https://query2.finance.yahoo.com/v8/finance/chart/'+ySym+'?interval='+yp.interval+'&range='+yp.range,
-            parseYahooClose
-          );
-        }
-      }
-    }
-
-    /* Cent conversion for wheat/soy — Yahoo quotes ZW=F and ZS=F in USc */
-    if(closeUsd&&(id==='wheat'||id==='soy'))closeUsd=closeUsd/100;
-    if(closeUsd)A_CLOSE[cacheKey]=closeUsd;
-    var curPriceFinal=(id==='cur')?(S_assets.usdBrl||S.usdBrl||0):((ASSET_LIST.find(function(x){return x.id===id;})||{})._usdPrice||0);
-    renderVarBadge(id,curPriceFinal,closeUsd,iv);
-  }catch(e){
-    setVarBadge(id,'neu','<span class="acell-var-lbl">erro ao buscar</span>');
-  }
+  if(id!=='btc'&&id!=='eth'&&id!=='cur')return;
+  var cacheKey=id+':'+iv;
+  function curPrice(){return id==='cur'?(S_assets.usdBrl||S.usdBrl||0):(a._usdPrice||0);}
+  if(A_CLOSE[cacheKey]!==undefined){renderVarBadge(id,curPrice(),A_CLOSE[cacheKey],iv);return;}
+  var sym=id==='btc'?'BTCUSDT':id==='eth'?'ETHUSDT':'USDTBRL';
+  var d=await fetchJson('https://api.binance.com/api/v3/klines?symbol='+sym+'&interval='+IV_BIN[iv]+'&limit=2');
+  var closeRef=(d&&d[0])?parseFloat(d[0][4]):null;
+  if(closeRef)A_CLOSE[cacheKey]=closeRef;
+  /* o usuário pode ter trocado de intervalo enquanto a busca rodava */
+  if(A_IV[id]===iv)renderVarBadge(id,curPrice(),closeRef,iv);
 }
 
-/* Kick off default variation fetch for all assets after data loads */
+/* Busca/atualiza a variação de todos os ativos ativos, respeitando o intervalo selecionado */
 function initAssetVariations(){
+  var jobs=[];
   ASSET_LIST.forEach(function(a){
-    var defaultIv=a.iv?'1h':'1d';
-    if(!A_IV[a.id])A_IV[a.id]=defaultIv;  /* Bug 8: respect existing selection */
-    var iv=A_IV[a.id];
-    if(A_CLOSE[a.id+':'+iv]===undefined){
-      fetchAssetVar(a.id,iv);
-    }
+    if(a.off)return;
+    if(!A_IV[a.id])A_IV[a.id]=a.iv?'1h':'1d';
+    jobs.push(fetchAssetVar(a.id,A_IV[a.id]));
   });
-  if(!A_IV['cur'])A_IV['cur']='1h';  /* Bug 9: default cur to 1h */
-  if(A_CLOSE['cur:'+A_IV['cur']]===undefined){
-    fetchAssetVar('cur',A_IV['cur']);
-  }
+  if(!A_IV['cur'])A_IV['cur']='1h';
+  jobs.push(fetchAssetVar('cur',A_IV['cur']));
+  return Promise.all(jobs);
 }
 
 
@@ -820,22 +830,13 @@ function buildFooterTip(){
   var dst=isDST_US();
   var ET=dst?-4:-5, CT=dst?-5:-6;
   var cmO=mktToLocal(ET,18,0),cmC=mktToLocal(ET,17,15),cmPS=mktToLocal(ET,17,0),cmPE=mktToLocal(ET,17,45);
-  var nyO=mktToLocal(CT,17,0),nyC=mktToLocal(CT,16,0),nyPS=mktToLocal(CT,16,0),nyPE=mktToLocal(CT,17,0);
-  var nseO=mktToLocal(ET,9,30),nseC=mktToLocal(ET,16,0);
-  var cbS1O=mktToLocal(CT,19,0),cbS1C=mktToLocal(CT,7,45),cbS2O=mktToLocal(CT,8,30),cbS2C=mktToLocal(CT,13,20);
   var markets=[
     {ids:['btc','eth'],
      name:'Bitcoin / Ethereum',
      hours:'Sempre aberto'},
-    {ids:['gold','silver','copper','wti','gas'],
-     name:'Metais (COMEX) e Energia (ICE/NYMEX)',
-     hours:'Metais: dom '+cmO+' – sex '+cmC+' (pausa '+cmPS+'–'+cmPE+')<br>Brent (ICE): quase 24h dom–sex (pausa ~1h meia-noite UTC)<br>Gás Natural: dom '+nyO+' – sex '+nyC+' (pausa '+nyPS+'–'+nyPE+')'},
-    {ids:['sp500','nasdaq'],
-     name:'S&P 500 / Nasdaq (NYSE)',
-     hours:'Seg–sex, '+nseO+' às '+nseC},
-    {ids:['wheat','soy'],
-     name:'Trigo / Soja (CBOT)',
-     hours:'Sessão eletrônica: dom '+cbS1O+' – sex '+cbS1C+'<br>Sessão regular: seg–sex '+cbS2O+' – '+cbS2C}
+    {ids:['gold','silver','copper'],
+     name:'Metais (COMEX)',
+     hours:'Dom '+cmO+' – sex '+cmC+' (pausa '+cmPS+'–'+cmPE+')'}
   ];
   var h='<div class="footer-tip-title">Horários de operação (Fuso Atual: '+utcLabel()+')</div>';
   markets.forEach(function(m){
@@ -896,8 +897,9 @@ function buildAssetsGrid(){
     +'<button class="cbtn'+(S.assetCur==='EUR'?' active':'')+'" onclick="setCur(\'EUR\',this)">EUR</button>'
     +'</div>'+ivHtmlAsset('cur',true)
     +'</div>';
-  /* Cells 1-11 */
+  /* Demais células (ativos desligados ficam de fora) */
   ASSET_LIST.forEach(function(a){
+    if(a.off)return;
     var tipHtml=a.tip.replace(/\n/g,'<br><br>');
     h+='<div class="acell" id="cell-'+a.id+'">'
       +'<div class="info-btn-wrap" id="ibw-'+a.id+'">'+('<span class="mkt-dot" id="dot-'+a.id+'" style="background:'+(isMarketOpen(a.id)?'#34d399':'#44445a')+'"></span>')+'<button class="info-btn" id="ib-'+a.id+'" onclick="toggleTip(\''+a.id+'\')"><svg width="8" height="11" viewBox="0 0 8 11" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="4" cy="1.2" r="0.9" fill="currentColor"/><rect x="3.4" y="3.2" width="1.2" height="5.6" rx="0.1" fill="currentColor"/><rect x="1.8" y="3.2" width="4.4" height="0.9" rx="0.3" fill="currentColor"/><rect x="1.8" y="8" width="4.4" height="0.9" rx="0.3" fill="currentColor"/></svg></button></div>'
@@ -906,7 +908,7 @@ function buildAssetsGrid(){
       +'<div class="acell-val" id="val-'+a.id+'">'+a.vals[S.assetCur]+'</div>'
       +'<div class="acell-unit">'+a.unit+'</div>'
       +'<div class="acell-var neu" id="var-'+a.id+'"><span class="acell-var-lbl">calculando\u2026</span></div>'
-      +ivHtmlAsset(a.id,a.iv)
+      +((a.spot&&!a.varSrc)?'':ivHtmlAsset(a.id,a.iv))
       +'</div>';
   });
   g('assetsGrid').innerHTML=h;
@@ -973,11 +975,12 @@ function killAssetsWS(){
 function connectAssetsWS(){
   if(S_assets.wsA&&S_assets.wsA.readyState<=1)return;
   /* Combined stream: btcusdt + ethusdt aggTrade */
-  var ws=new WebSocket('wss://stream.binance.com:9443/stream?streams=btcusdt@aggTrade/ethusdt@aggTrade/usdtbrl@aggTrade');
-  S_assets.wsA=ws;
-  ws.onopen=function(){if(S_assets.wsA!==ws)return;setPill('live','Assets \u00b7 ao vivo');};
+  var ws=new WebSocket('wss://stream.binance.com:443/stream?streams=btcusdt@aggTrade/ethusdt@aggTrade/usdtbrl@aggTrade');
+  S_assets.wsA=ws;S_assets.wsALast=Date.now();
+  ws.onopen=function(){if(S_assets.wsA!==ws)return;S_assets.wsALast=Date.now();setPill('live','Assets \u00b7 ao vivo');};
   ws.onmessage=function(e){
     if(S_assets.wsA!==ws||S.mode!=='assets')return;
+    S_assets.wsALast=Date.now();
     try{
       var env=JSON.parse(e.data),d=env.data||env;
       var sym=(d.s||'').toUpperCase();
@@ -1013,7 +1016,8 @@ function connectAssetsWS(){
   };
   ws.onerror=function(){if(S_assets.wsA===ws)setPill('dead','Erro WS assets');};
   ws.onclose=function(){
-    if(S_assets.wsA===ws)S_assets.wsA=null;
+    if(S_assets.wsA!==ws)return;   /* socket antigo, já substituído */
+    S_assets.wsA=null;
     if(S_assets.wsAKilling||S.mode!=='assets')return;
     setPill('dead','Reconectando\u2026');
     setTimeout(function(){if(S.mode==='assets'&&!S_assets.wsA)connectAssetsWS();},3000);
@@ -1054,126 +1058,12 @@ function updateAssetFromUsd(id,usdVal,prevOverride){
   }
 }
 
-/* Global proxy list — declared once, reused everywhere */
-var PROXY_FNS=[
-  function(u){return 'https://corsproxy.io/?'+encodeURIComponent(u);},
-  function(u){return 'https://api.allorigins.win/get?url='+encodeURIComponent(u);},
-  function(u){return 'https://api.codetabs.com/v1/proxy?quest='+encodeURIComponent(u);},
-  function(u){return 'https://corsproxy.org/?'+encodeURIComponent(u);}
-];
+/* ── FONTES SEM PROXY ──
+   Os proxies CORS públicos usados para o Yahoo deixaram de funcionar (corsproxy.io exige chave;
+   allorigins/codetabs/corsproxy.org falham por CORS ou tempo). Só ficam fontes que respondem
+   direto ao navegador: Binance, gold-api.com e CoinGecko. */
 
-/* First-wins race across any array of promises that resolve to a value|null */
-function firstWins(promises){
-  return new Promise(function(resolve){
-    var done=false,rem=promises.length;
-    if(!rem){resolve(null);return;}
-    promises.forEach(function(p){
-      p.then(function(v){
-        rem--;
-        if(v!==null&&v!==undefined&&!done){done=true;resolve(v);}
-        else if(rem===0&&!done){resolve(null);}
-      }).catch(function(){rem--;if(rem===0&&!done){resolve(null);}});
-    });
-  });
-}
-
-/* Fetch one URL through all proxies — returns first valid parsed result */
-function proxyFetch(url,parseFn,timeout){
-  timeout=timeout||5000;
-  return firstWins(PROXY_FNS.map(function(pFn){
-    return new Promise(function(resolve){
-      var t=setTimeout(function(){resolve(null);},timeout);
-      fetch(pFn(url)).then(function(r){
-        clearTimeout(t);
-        if(!r.ok){resolve(null);return;}
-        return r.json();
-      }).then(function(raw){
-        if(raw==null){resolve(null);return;}
-        resolve(parseFn(raw));
-      }).catch(function(){clearTimeout(t);resolve(null);});
-    });
-  }));
-}
-
-/* Parse a Yahoo v8/chart or v7/quote raw response — returns {price, prevClose} */
-function parseYahoo(raw){
-  try{
-    var text=raw.contents||raw;
-    var data=typeof text==='string'?JSON.parse(text):text;
-    if(data.chart&&data.chart.result&&data.chart.result[0]){
-      var meta=data.chart.result[0].meta;
-      var price=parseFloat(meta.regularMarketPrice||meta.previousClose);
-      var prevClose=parseFloat(meta.previousClose||meta.chartPreviousClose||0);
-      /* Fallback: use second-to-last candle close from indicators */
-      if((!prevClose||prevClose===price)&&data.chart.result[0].indicators){
-        try{
-          var closes=data.chart.result[0].indicators.quote[0].close;
-          var valid=[];
-          for(var i=0;i<closes.length;i++){if(closes[i]!=null){var cv=parseFloat(closes[i]);if(cv)valid.push(cv);}}
-          if(valid.length>=2){prevClose=valid[valid.length-2];}
-          else if(valid.length===1&&valid[0]!==price){prevClose=valid[0];}
-        }catch(ex){}
-      }
-      if(price&&!isNaN(price))return{price:price,prevClose:prevClose||null};
-    }
-    if(data.quoteResponse&&data.quoteResponse.result&&data.quoteResponse.result[0]){
-      var q=data.quoteResponse.result[0];
-      var price2=parseFloat(q.regularMarketPrice||q.previousClose);
-      var prevClose2=parseFloat(q.regularMarketPreviousClose||q.previousClose||0);
-      if(price2&&!isNaN(price2))return{price:price2,prevClose:prevClose2||null};
-    }
-  }catch(e){}
-  return null;
-}
-
-/* Parse Yahoo v8/chart for previous close — returns the most recent completed candle close */
-function parseYahooClose(raw){
-  try{
-    var text=raw.contents||raw;
-    var data=typeof text==='string'?JSON.parse(text):text;
-    var result=data.chart.result[0];
-    var meta=result.meta||{};
-    var closes=result.indicators.quote[0].close;
-    var timestamps=result.timestamp||[];
-    var now=Date.now()/1000;
-    /* Detect candle duration from meta or timestamps gap */
-    var candleSecs=86400; /* default 1d */
-    if(timestamps.length>=2){candleSecs=timestamps[1]-timestamps[0];}
-    var valid=[];
-    for(var i=0;i<closes.length;i++){
-      if(closes[i]!=null){
-        var ts=timestamps[i]||0;
-        /* Skip if candle started less than one candle-duration ago (still open) */
-        if(ts&&ts>now-candleSecs)continue;
-        valid.push(parseFloat(closes[i]));
-      }
-    }
-    /* Return last completed candle */
-    if(valid.length>=1)return valid[valid.length-1];
-    /* Fallback: second-to-last of all non-null */
-    var all=[];
-    for(var j=0;j<closes.length;j++){if(closes[j]!=null)all.push(parseFloat(closes[j]));}
-    if(all.length>=2)return all[all.length-2];
-    if(all.length===1)return all[0];
-  }catch(e){}
-  return null;
-}
-
-/* Fetch one URL through proxies sequentially — tries next only if current fails */
-async function proxyFetchSeq(url,parseFn){
-  for(var pi=0;pi<PROXY_FNS.length;pi++){
-    try{
-      var r=await fetchWithTimeout(PROXY_FNS[pi](url),7000);
-      if(!r||!r.ok)continue;
-      var raw=await r.json();
-      if(!raw)continue;
-      var result=parseFn(raw);
-      if(result)return result;
-    }catch(e){continue;}
-  }
-  return null;
-}
-
+/* fetch com tempo-limite: resolve null em vez de ficar pendurado */
 function fetchWithTimeout(url,ms){
   return new Promise(function(resolve){
     var done=false;
@@ -1181,112 +1071,82 @@ function fetchWithTimeout(url,ms){
     fetch(url).then(function(r){clearTimeout(t);if(!done){done=true;resolve(r);}}).catch(function(){clearTimeout(t);if(!done){done=true;resolve(null);}});
   });
 }
-
-function fetchCommodity(sym){
-  /* Race the 2 Yahoo endpoints through the 2 most reliable proxies = 4 total attempts.
-     Keeps parallelism manageable and avoids proxy rate-limit errors. */
-  var urls=[
-    'https://query1.finance.yahoo.com/v8/finance/chart/'+sym+'?interval=1d&range=5d',
-    'https://query2.finance.yahoo.com/v8/finance/chart/'+sym+'?interval=1d&range=5d'
-  ];
-  var topProxies=[PROXY_FNS[0],PROXY_FNS[1]]; /* corsproxy.io + allorigins.win */
-  var allAttempts=[];
-  urls.forEach(function(url){
-    topProxies.forEach(function(pFn){
-      allAttempts.push(new Promise(function(resolve){
-        var t=setTimeout(function(){resolve(null);},6000);
-        fetch(pFn(url))
-          .then(function(r){clearTimeout(t);if(!r||!r.ok)return resolve(null);return r.json();})
-          .then(function(raw){if(!raw)return resolve(null);resolve(parseYahoo(raw));})
-          .catch(function(){clearTimeout(t);resolve(null);});
-      }));
-    });
-  });
-  /* If top 2 proxies all fail, fallback to remaining proxies sequentially */
-  return firstWins(allAttempts).then(function(result){
-    if(result)return result;
-    return proxyFetchSeq(urls[0],parseYahoo).then(function(r){
-      return r||proxyFetchSeq(urls[1],parseYahoo);
-    });
+/* JSON ou null — nunca rejeita, então uma fonte fora do ar não derruba as outras */
+function fetchJson(url,ms){
+  return fetchWithTimeout(url,ms||8000).then(function(r){
+    if(!r||!r.ok)return null;
+    return r.json().catch(function(){return null;});
   });
 }
 
-async function fetchAssetsData(){
-  setPill('wait','Buscando assets\u2026');
+/* Metais spot — gold-api.com (sem chave, com CORS). Ouro/prata por troy oz, cobre por libra */
+function fetchMetalSpot(sym){
+  return fetchJson('https://api.gold-api.com/price/'+sym).then(function(d){
+    var p=d?parseFloat(d.price):NaN;
+    return (p>0)?p:null;
+  });
+}
+/* Variação dos metais — CoinGecko, tokens lastreados (PAXG = ouro, KAG = prata): 24h / 7d / 30d */
+function fetchMetalPct(){
+  var ids=ASSET_LIST.filter(function(a){return !a.off&&a.varSrc;}).map(function(a){return a.varSrc;});
+  if(!ids.length)return Promise.resolve(null);
+  return fetchJson('https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids='+ids.join(',')+'&price_change_percentage=24h,7d,30d',10000);
+}
+
+/* Um ciclo por vez: se o refresh disparar com uma busca em andamento, reaproveita a mesma */
+var _assetsBusy=null;
+function fetchAssetsData(){
+  if(_assetsBusy)return _assetsBusy;
+  _assetsBusy=_fetchAssetsData().then(function(){_assetsBusy=null;},function(){_assetsBusy=null;});
+  return _assetsBusy;
+}
+
+async function _fetchAssetsData(){
+  setPill('wait','Buscando assets…');
   try{
-    /* Rates first */
+    /* Câmbio primeiro (converte todos os valores) */
     var rt=await fetchRates();
     if(rt.usdBrl){S_assets.usdBrl=rt.usdBrl;S.usdBrl=rt.usdBrl;}
     if(rt.eurUsd)S_assets.eurUsd=rt.eurUsd;
-    CTRL.vals.BRL='R$\u00a0'+(rt.usdBrl||1).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+    CTRL.vals.BRL='R$ '+(rt.usdBrl||1).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
     var eurBrl=(rt.eurUsd||1.16)*(rt.usdBrl||1);
-    CTRL.vals.EUR='R$\u00a0'+eurBrl.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+    CTRL.vals.EUR='R$ '+eurBrl.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
     var vc=g('val-cur');if(vc)vc.textContent=CTRL.vals[S.assetCur];
 
-    /* BTC + ETH snapshot + klines for 1d/1h variation — all in parallel */
-    var binanceSnap=await Promise.all([
-      fetch('https://api.binance.com/api/v3/ticker/price?symbol=BTCUSDT'),
-      fetch('https://api.binance.com/api/v3/ticker/price?symbol=ETHUSDT'),
-      fetch('https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=1h&limit=2'),
-      fetch('https://api.binance.com/api/v3/klines?symbol=ETHUSDT&interval=1h&limit=2'),
-      fetch('https://api.binance.com/api/v3/klines?symbol=USDTBRL&interval=1d&limit=2')
-    ]);
-    var btcP=0,ethP=0;
-    if(binanceSnap[0].ok){btcP=parseFloat((await binanceSnap[0].json()).price);updateAssetFromUsd('btc',btcP,0);}
-    if(binanceSnap[1].ok){ethP=parseFloat((await binanceSnap[1].json()).price);updateAssetFromUsd('eth',ethP,0);}
-    if(binanceSnap[2].ok){var kb=await binanceSnap[2].json();if(kb&&kb[0]){var c1h=parseFloat(kb[0][4]);A_CLOSE['btc:1h']=c1h;if(btcP)renderVarBadge('btc',btcP,c1h,'1h');}}
-    if(binanceSnap[3].ok){var ke=await binanceSnap[3].json();if(ke&&ke[0]){var e1h=parseFloat(ke[0][4]);A_CLOSE['eth:1h']=e1h;if(ethP)renderVarBadge('eth',ethP,e1h,'1h');}}
-    if(binanceSnap[4].ok){var kc=await binanceSnap[4].json();if(kc&&kc[0]){var cur1d=parseFloat(kc[0][4]);var curNow=S_assets.usdBrl||rt.usdBrl||0;A_CLOSE['cur:1d']=cur1d;if(curNow)renderVarBadge('cur',curNow,cur1d,'1d');}}
+    /* BTC, ETH, metais e variação dos metais — tudo em paralelo, cada um independente */
+    var metals=ASSET_LIST.filter(function(a){return !a.off&&a.spot;});
+    var jobs=[
+      fetchJson('https://api.binance.com/api/v3/ticker/price?symbol=BTCUSDT'),
+      fetchJson('https://api.binance.com/api/v3/ticker/price?symbol=ETHUSDT'),
+      fetchMetalPct()
+    ].concat(metals.map(function(m){return fetchMetalSpot(m.spot);}));
+    var res=await Promise.all(jobs);
 
-    /* Connect WS for real-time BTC/ETH/rate */
+    if(res[0]&&res[0].price)updateAssetFromUsd('btc',parseFloat(res[0].price));
+    if(res[1]&&res[1].price)updateAssetFromUsd('eth',parseFloat(res[1].price));
+    var cg=res[2];
+    metals.forEach(function(m,i){
+      var p=res[3+i];
+      if(p)updateAssetFromUsd(m.id,p);
+      if(m.varSrc&&Array.isArray(cg)){
+        var row=cg.filter(function(x){return x.id===m.varSrc;})[0];
+        if(row)A_PCT[m.id]={'1d':row.price_change_percentage_24h_in_currency,'1s':row.price_change_percentage_7d_in_currency,'1m':row.price_change_percentage_30d_in_currency};
+      }
+    });
+
+    /* WebSocket para BTC/ETH/câmbio em tempo real */
     connectAssetsWS();
-    /* If WS already open, restore pill immediately (no onopen fires on reconnect) */
     if(S_assets.wsA&&S_assets.wsA.readyState===1){setPill('live','Assets · ao vivo');}
 
-    /* Commodities — all fetched in parallel; each races all proxy+URL combos internally */
-    var tickers=[
-      {id:'gold',sym:'GC=F'},{id:'silver',sym:'SI=F'},{id:'copper',sym:'HG=F'},
-      {id:'wti',sym:'BZ=F'},{id:'gas',sym:'NG=F'},{id:'sp500',sym:'^GSPC'},
-      {id:'nasdaq',sym:'^IXIC'},{id:'wheat',sym:'ZW=F'},{id:'soy',sym:'ZS=F'}
-    ];
-    /* Only clear 1s/1m variation cache (stale intervals); keep 1d to avoid re-fetch on refresh */
-    tickers.forEach(function(t){delete A_CLOSE[t.id+':1s'];delete A_CLOSE[t.id+':1m'];});
-    ['btc','eth','cur'].forEach(function(id){['1s','1m'].forEach(function(iv){delete A_CLOSE[id+':'+iv];});});
-
-    /* Fetch in batches of 3 — parallel within batch, sequential between batches.
-       Avoids overwhelming proxies while still being 3x faster than fully sequential. */
-    function processTicker(t){
-      return fetchCommodity(t.sym).then(function(result){
-        if(!result)return;
-        var isCent=(t.sym==='ZW=F'||t.sym==='ZS=F');
-        var price=isCent?result.price/100:result.price;
-        var prevClose=isCent?(result.prevClose?result.prevClose/100:null):result.prevClose;
-        var a=ASSET_LIST.find(function(x){return x.id===t.id;});
-        var prevP=(a&&a._usdPrice)||0;
-        updateAssetFromUsd(t.id,price,prevP);
-        if(!A_IV[t.id])A_IV[t.id]='1d';
-        if(prevClose&&prevClose!==price){
-          A_CLOSE[t.id+':1d']=prevClose;
-          renderVarBadge(t.id,price,prevClose,'1d');
-        } else {
-          fetchAssetVar(t.id,'1d');
-        }
-      }).catch(function(){});
-    }
-    (async function runBatches(){
-      var batchSize=3;
-      for(var i=0;i<tickers.length;i+=batchSize){
-        var batch=tickers.slice(i,i+batchSize);
-        await Promise.allSettled(batch.map(processTicker));
-      }
-      initAssetVariations();
-    }());
-
-    startCountdown();
-
+    /* Fechamentos de referência mudam a cada novo candle: renova e respeita o intervalo selecionado */
+    A_CLOSE={};
+    await initAssetVariations();
   }catch(e){
     setPill('dead','Erro assets');
     console.error('fetchAssetsData:',e);
+  }finally{
+    /* sempre reagenda — antes, um erro aqui parava o refresh automático dos Assets */
+    if(S.mode==='assets')startCountdown();
   }
 }
 
@@ -1316,13 +1176,18 @@ async function fetch24h(){var r=await fetch('https://api.binance.com/api/v3/tick
 
 async function fullRefresh(silent){
   try{
-    var res=await Promise.allSettled([fetchHist(),fetchRates(),fetchCloseRaw(S.selectedIv),fetch24h()]);
+    var res=await Promise.allSettled([fetchHist(),fetchRates(),fetchCloseRaw(S.selectedIv),fetch24h(),fetchJson('https://api.binance.com/api/v3/ticker/price?symbol=BTCUSDT')]);
     if(res[0].status==='fulfilled'){var d=res[0].value;S.prices=d.prices;var ma=computeMA(d.prices);S.curMa=ma[ma.length-1];S.high200d=Math.max.apply(null,d.prices);S.low200d=Math.min.apply(null,d.prices);}
     if(res[1].status==='fulfilled'){var rt=res[1].value;if(rt.usdBrl)S.usdBrl=rt.usdBrl;if(rt.usdcBrl)S.usdcBrl=rt.usdcBrl;if(rt.eurcBrl)S.eurcBrl=rt.eurcBrl;}
     if(res[2].status==='fulfilled'&&res[2].value!=null)S.closeRef=res[2].value;
     if(res[3].status==='fulfilled'){S.high24h=res[3].value.high;S.low24h=res[3].value.low;}
-    updateLive();startCountdown();
+    /* WebSocket parado? o preço vem pelo REST para não congelar */
+    if(res[4].status==='fulfilled'&&res[4].value&&!(S.ws&&S.ws.readyState===1&&Date.now()-S.wsLast<10000)){
+      var lp=parseFloat(res[4].value.price);if(lp>0){S.prevUsd=S.liveUsd||lp;S.liveUsd=lp;}
+    }
+    updateLive();
   }catch(e){if(!silent)throw e;console.error('refresh:',e);}
+  finally{if(S.mode==='main')startCountdown();}
 }
 
 function startCountdown(){
@@ -1351,16 +1216,18 @@ function stopClockTick(){
 function connectWS(){
   if(S.ws&&S.ws.readyState<=1)return;
   setPill('wait','Conectando\u2026');
-  var ws=new WebSocket('wss://stream.binance.com:9443/ws/btcusdt@aggTrade');
-  S.ws=ws;
-  ws.onopen=function(){if(S.ws!==ws)return;setPill('live','Binance \u00b7 aggTrade');};
+  var ws=new WebSocket('wss://stream.binance.com:443/ws/btcusdt@aggTrade');
+  S.ws=ws;S.wsLast=Date.now();
+  ws.onopen=function(){if(S.ws!==ws)return;S.wsLast=Date.now();setPill('live','Binance \u00b7 aggTrade');};
   ws.onmessage=function(e){
     if(S.ws!==ws)return;
+    S.wsLast=Date.now();
     try{var d=JSON.parse(e.data);var price=parseFloat(d.p);if(!price||isNaN(price))return;S.prevUsd=S.liveUsd||price;S.liveUsd=price;if(price>S.high24h)S.high24h=price;if(S.low24h&&price<S.low24h)S.low24h=price;if(S.mode==='main')updateLive();}catch(ex){}
   };
   ws.onerror=function(){if(S.ws===ws)setPill('dead','Erro');};
   ws.onclose=function(){
-    if(S.ws===ws)S.ws=null;
+    if(S.ws!==ws)return;   /* socket antigo, já substituído */
+    S.ws=null;
     if(S.wsKilling||S.mode!=='main')return;
     setPill('dead','Reconectando\u2026');
     setTimeout(function(){if(S.mode==='main'&&!S.ws)connectWS();},3000);
@@ -1368,24 +1235,48 @@ function connectWS(){
 }
 function connectVolWS(){
   if(S.wsVol&&S.wsVol.readyState<=1)return;
-  var ws=new WebSocket('wss://stream.binance.com:9443/ws/btcusdt@miniTicker');
-  S.wsVol=ws;
+  var ws=new WebSocket('wss://stream.binance.com:443/ws/btcusdt@miniTicker');
+  S.wsVol=ws;S.wsVolLast=Date.now();
   ws.onmessage=function(e){
     if(S.wsVol!==ws)return;
+    S.wsVolLast=Date.now();
     try{var d=JSON.parse(e.data);var h=parseFloat(d.h),l=parseFloat(d.l);if(!isNaN(h)&&h>0)S.high24h=h;if(!isNaN(l)&&l>0)S.low24h=l;}catch(ex){}
   };
   ws.onclose=function(){
-    if(S.wsVol===ws)S.wsVol=null;
+    if(S.wsVol!==ws)return;
+    S.wsVol=null;
     if(S.wsKilling||S.mode!=='main')return;
     setTimeout(function(){if(S.mode==='main'&&!S.wsVol)connectVolWS();},4000);
   };
 }
 
+/* ── VIGIA DOS WEBSOCKETS ──
+   Uma conexão pode morrer calada (tablet dormiu, troca de Wi-Fi) sem disparar onclose, e o preço
+   congelaria com o selo "ao vivo". BTC negocia várias vezes por segundo: 20 s sem mensagem = conexão
+   morta → descarta e reconecta. Também cobre conexões presas em "conectando". */
+var WS_STALE_MS=20000;
+function _wsDrop(ws){if(!ws)return;try{ws.onopen=null;ws.onmessage=null;ws.onerror=null;ws.onclose=null;ws.close();}catch(e){}}
+function wsWatchdog(force){
+  var now=Date.now();
+  if(S.mode==='main'){
+    if(S.ws&&(force||now-S.wsLast>WS_STALE_MS)){var o=S.ws;S.ws=null;_wsDrop(o);}
+    if(S.wsVol&&(force||now-S.wsVolLast>WS_STALE_MS)){var v=S.wsVol;S.wsVol=null;_wsDrop(v);}
+    if(!S.ws&&!S.wsKilling)connectWS();
+    if(!S.wsVol&&!S.wsKilling)connectVolWS();
+  }else if(S.mode==='assets'){
+    if(S_assets.wsA&&(force||now-S_assets.wsALast>WS_STALE_MS)){var a=S_assets.wsA;S_assets.wsA=null;_wsDrop(a);}
+    if(!S_assets.wsA&&!S_assets.wsAKilling)connectAssetsWS();
+  }
+}
+setInterval(function(){wsWatchdog(false);},5000);
+/* voltou a internet: reconecta na hora, sem esperar o vigia */
+window.addEventListener('online',function(){wsWatchdog(true);});
+
 /* ── BOOT ── */
 (async function(){
   try{
     setMsg('Buscando dados\u2026');
-    var boot=await Promise.allSettled([fetchHist(),fetchRates(),fetchCloseRaw(S.selectedIv),fetch24h()]);
+    var boot=await Promise.allSettled([fetchHist(),fetchRates(),fetchCloseRaw(S.selectedIv),fetch24h(),fetchJson('https://api.binance.com/api/v3/ticker/price?symbol=BTCUSDT')]);
     if(boot[0].status==='fulfilled'){
       var d=boot[0].value;S.prices=d.prices;
       var ma=computeMA(d.prices);S.curMa=ma[ma.length-1];
@@ -1395,8 +1286,9 @@ function connectVolWS(){
     if(boot[1].status==='fulfilled'){var rt=boot[1].value;if(rt.usdBrl)S.usdBrl=rt.usdBrl;if(rt.usdcBrl)S.usdcBrl=rt.usdcBrl;if(rt.eurcBrl)S.eurcBrl=rt.eurcBrl;}
     if(boot[2].status==='fulfilled'&&boot[2].value!=null)S.closeRef=boot[2].value;
     if(boot[3].status==='fulfilled'){S.high24h=boot[3].value.high;S.low24h=boot[3].value.low;}
+    if(boot[4].status==='fulfilled'&&boot[4].value){var bp=parseFloat(boot[4].value.price);if(bp>0){S.prevUsd=S.liveUsd;S.liveUsd=bp;}}
     setMsg('Conectando\u2026');
-    g('mainPanel').style.display='block';
+    g('mainPanel').style.display='flex';
     buildHZonesDom();S.hZonesDomBuilt=true;
     connectWS();connectVolWS();
     updateLive();startCountdown();
@@ -1429,6 +1321,87 @@ function toggleTheme(){applyTheme(_themeMode==='dark'?'light':'dark');}
 
 applyTheme(_themeMode);
 
+/* ── PWA: VIEWPORT HEIGHT FIX ── */
+function setVh(){
+  var vh=window.innerHeight*0.01;
+  document.documentElement.style.setProperty('--vh',vh+'px');
+}
+setVh();
+window.addEventListener('resize',setVh);
+window.addEventListener('orientationchange',function(){setTimeout(setVh,200);});
+
+/* ── PWA: SERVICE WORKER ── */
+if('serviceWorker' in navigator){
+  /* Verifica atualização a cada hora; quando uma versão nova assume, recarrega uma vez
+     (útil no tablet que fica sempre aberto). Na primeira instalação não recarrega. */
+  var _swHadController=!!navigator.serviceWorker.controller,_swReloading=false;
+  navigator.serviceWorker.addEventListener('controllerchange',function(){
+    if(!_swHadController){_swHadController=true;return;}
+    if(_swReloading)return;
+    _swReloading=true;location.reload();
+  });
+  window.addEventListener('load',function(){
+    navigator.serviceWorker.register('./sw.js').then(function(reg){
+      setInterval(function(){var u=reg.update();if(u&&u.catch)u.catch(function(){});},3600000);
+    }).catch(function(){});
+  });
+}
+
+/* ── PWA: BOTÃO INSTALAR ── */
+var _installPrompt=null;
+window.addEventListener('beforeinstallprompt',function(e){
+  e.preventDefault();
+  _installPrompt=e;
+  var btn=document.getElementById('instBtn');
+  if(btn)btn.classList.add('visible');
+});
+window.addEventListener('appinstalled',function(){
+  _installPrompt=null;
+  var btn=document.getElementById('instBtn');
+  if(btn)btn.classList.remove('visible');
+});
+function installPWA(){
+  if(!_installPrompt)return;
+  _installPrompt.prompt();
+  _installPrompt.userChoice.then(function(r){if(r.outcome==='accepted')_installPrompt=null;});
+}
+
+/* ── WAKE LOCK — mantém a tela acesa ──
+   1) Wake Lock API (Chrome, Edge, Samsung Internet 14+, Safari 16.4+): pedida já ao abrir,
+      renovada quando a página volta a ficar visível e a cada toque (se tiver caído).
+   2) Reserva para navegadores sem a API (ex.: Samsung Internet antigo): vídeo mudo de 1 s em loop
+      (MP4 H.264 válido, 1,6 KB). Toca a partir do primeiro toque, exigência de autoplay. */
+var _wl=null,_wlVideo=null;
+var _WL_VIDEO='data:video/mp4;base64,AAAAIGZ0eXBpc29tAAACAGlzb21pc28yYXZjMW1wNDEAAANJbW9vdgAAAGxtdmhkAAAAAAAAAAAAAAAAAAAD6AAAA+gAAQAAAQAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAnN0cmFrAAAAXHRraGQAAAADAAAAAAAAAAAAAAABAAAAAAAAA+gAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAABAAAAAABAAAAAQAAAAAAAkZWR0cwAAABxlbHN0AAAAAAAAAAEAAAPoAAAAAAABAAAAAAHrbWRpYQAAACBtZGhkAAAAAAAAAAAAAAAAAAAoAAAAKABVxAAAAAAALWhkbHIAAAAAAAAAAHZpZGUAAAAAAAAAAAAAAABWaWRlb0hhbmRsZXIAAAABlm1pbmYAAAAUdm1oZAAAAAEAAAAAAAAAAAAAACRkaW5mAAAAHGRyZWYAAAAAAAAAAQAAAAx1cmwgAAAAAQAAAVZzdGJsAAAAtnN0c2QAAAAAAAAAAQAAAKZhdmMxAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAABAAEABIAAAASAAAAAAAAAABFUxhdmM2MC4zMS4xMDIgbGlieDI2NAAAAAAAAAAAAAAAGP//AAAALGF2Y0MBQsAe/+EAFWdCwB7aewEQAAADABAAAAMBQPFi6gEABGjOPIAAAAAQcGFzcAAAAAEAAAABAAAAFGJ0cnQAAAAAAAAXcAAAF3AAAAAYc3R0cwAAAAAAAAABAAAACgAABAAAAAAUc3RzcwAAAAAAAAABAAAAAQAAABxzdHNjAAAAAAAAAAEAAAABAAAACgAAAAEAAAA8c3RzegAAAAAAAAAAAAAACgAAApQAAAAKAAAACgAAAAoAAAAKAAAACgAAAAoAAAAKAAAACgAAAAoAAAAUc3RjbwAAAAAAAAABAAADeQAAAGJ1ZHRhAAAAWm1ldGEAAAAAAAAAIWhkbHIAAAAAAAAAAG1kaXJhcHBsAAAAAAAAAAAAAAAALWlsc3QAAAAlqXRvbwAAAB1kYXRhAAAAAQAAAABMYXZmNjAuMTYuMTAwAAAACGZyZWUAAAL2bWRhdAAAAn0GBf//edxF6b3m2Ui3lizYINkj7u94MjY0IC0gY29yZSAxNjQgcjMxMDggMzFlMTlmOSAtIEguMjY0L01QRUctNCBBVkMgY29kZWMgLSBDb3B5bGVmdCAyMDAzLTIwMjMgLSBodHRwOi8vd3d3LnZpZGVvbGFuLm9yZy94MjY0Lmh0bWwgLSBvcHRpb25zOiBjYWJhYz0wIHJlZj0xIGRlYmxvY2s9MTotMzotMyBhbmFseXNlPTB4MToweDEgbWU9aGV4IHN1Ym1lPTIgcHN5PTEgcHN5X3JkPTIuMDA6MC43MCBtaXhlZF9yZWY9MCBtZV9yYW5nZT0xNiBjaHJvbWFfbWU9MSB0cmVsbGlzPTAgOHg4ZGN0PTAgY3FtPTAgZGVhZHpvbmU9MjEsMTEgZmFzdF9wc2tpcD0xIGNocm9tYV9xcF9vZmZzZXQ9MCB0aHJlYWRzPTEgbG9va2FoZWFkX3RocmVhZHM9MSBzbGljZWRfdGhyZWFkcz0wIG5yPTAgZGVjaW1hdGU9MSBpbnRlcmxhY2VkPTAgYmx1cmF5X2NvbXBhdD0wIHN0aXRjaGFibGU9MSBjb25zdHJhaW5lZF9pbnRyYT0wIGJmcmFtZXM9MCB3ZWlnaHRwPTAga2V5aW50PTI1MCBrZXlpbnRfbWluPTEwIHNjZW5lY3V0PTQwIGludHJhX3JlZnJlc2g9MCByY19sb29rYWhlYWQ9MTAgcmM9Y3JmIG1idHJlZT0xIGNyZj0yMy4wIHFjb21wPTAuNjAgcXBtaW49MCBxcG1heD02OSBxcHN0ZXA9NCBpcF9yYXRpbz0xLjQwIGFxPTE6MS4yMACAAAAAD2WIhAVzn///D0UAAS+/gAAAAAZBmiAVznUAAAAGQZpAFc51AAAABkGaYBXOdQAAAAZBmoAVznUAAAAGQZqgFc51AAAABkGawBXOdQAAAAZBmuAVznUAAAAGQZsAFM51AAAABkGbIBPOdQ==';
+function _wlFallback(){
+  if(!_wlVideo){
+    var v=document.createElement('video');
+    v.muted=true;v.defaultMuted=true;v.loop=true;v.playsInline=true;
+    v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('aria-hidden','true');
+    v.style.cssText='position:fixed;right:0;bottom:0;width:1px;height:1px;opacity:0.01;pointer-events:none;z-index:-1;';
+    v.src=_WL_VIDEO;
+    document.body.appendChild(v);
+    _wlVideo=v;
+  }
+  var p=_wlVideo.play();if(p&&p.catch)p.catch(function(){});
+}
+function _wlAcquire(){
+  if(document.visibilityState&&document.visibilityState!=='visible')return;
+  if('wakeLock' in navigator){
+    if(_wl)return;
+    navigator.wakeLock.request('screen').then(function(lock){
+      _wl=lock;
+      if(_wlVideo)_wlVideo.pause();
+      lock.addEventListener('release',function(){_wl=null;});
+    }).catch(function(){_wlFallback();});
+  }else{
+    _wlFallback();
+  }
+}
+_wlAcquire();
+document.addEventListener('visibilitychange',_wlAcquire);
+document.addEventListener('click',_wlAcquire,{passive:true});
+document.addEventListener('touchstart',_wlAcquire,{passive:true});
 </script>
 
 
